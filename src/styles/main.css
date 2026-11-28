@@ -454,6 +454,79 @@ a {
   box-shadow: 0 0 0 6px rgba(184, 138, 83, 0.45);
 }
 
+/* Thin specialty strip right beneath the hero cover photo */
+.hero-specialty-strip {
+  background-color: #17110D;
+  border-top: 1px solid rgba(184, 138, 83, 0.24);
+  padding-block: 0.8rem;
+}
+
+.hero-specialty-strip__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem 0.75rem;
+  justify-items: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero-specialty-strip__item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-specialty-strip__link {
+  font-family: var(--font-sans);
+  font-size: clamp(0.67rem, 1.05vw, 0.8rem);
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: rgba(245, 240, 232, 0.86);
+  text-decoration: none;
+  padding-block: 0.15rem;
+  border-bottom: 1px solid transparent;
+  white-space: nowrap;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.hero-specialty-strip__link:hover,
+.hero-specialty-strip__link:focus-visible {
+  color: var(--color-brass);
+  border-bottom-color: rgba(184, 138, 83, 0.55);
+}
+
+.hero-specialty-strip__sep {
+  display: none;
+  margin-inline: clamp(0.6rem, 1.4vw, 1.15rem);
+  color: var(--color-brass);
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+
+@media (min-width: 768px) {
+  .hero-specialty-strip {
+    padding-block: 0.9rem;
+  }
+
+  .hero-specialty-strip__list {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: center;
+    gap: 0;
+  }
+
+  .hero-specialty-strip__sep {
+    display: inline-flex;
+  }
+}
+
 /* ==========================================================================
    3. Framing Section
    ========================================================================== */

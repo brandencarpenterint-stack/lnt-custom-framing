@@ -1,6 +1,11 @@
+import { Fragment } from 'react';
 import { getQuoteMailtoHref, siteConfig } from '../config/siteConfig';
 
-export function Hero() {
+interface HeroProps {
+  onSelectGalleryCategory?: (category: string) => void;
+}
+
+export function Hero({ onSelectGalleryCategory }: HeroProps) {
   const { hero, business } = siteConfig;
   const quoteMailtoHref = getQuoteMailtoHref();
 
@@ -34,6 +39,35 @@ export function Hero() {
           <span className="sr-only">{hero.primaryCtaLabel}</span>
         </a>
       </div>
+
+      <nav className="hero-specialty-strip" aria-label="Framing specialties">
+        <div className="container">
+          <ul className="hero-specialty-strip__list">
+            {hero.specialtyStrip.map((item, index) => (
+              <Fragment key={item.label}>
+                {index > 0 && (
+                  <li className="hero-specialty-strip__sep" aria-hidden="true">
+                    ·
+                  </li>
+                )}
+                <li className="hero-specialty-strip__item">
+                  <a
+                    className="hero-specialty-strip__link"
+                    href={item.href}
+                    onClick={() => {
+                      if (item.galleryCategory && onSelectGalleryCategory) {
+                        onSelectGalleryCategory(item.galleryCategory);
+                      }
+                    }}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              </Fragment>
+            ))}
+          </ul>
+        </div>
+      </nav>
     </section>
   );
 }

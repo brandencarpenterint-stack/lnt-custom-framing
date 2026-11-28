@@ -80,6 +80,12 @@ export interface SectionNavLink {
   href: string;
 }
 
+export interface HeroSpecialtyItem {
+  label: string;
+  href: string;
+  galleryCategory?: string;
+}
+
 export type InquiryService = 'general' | 'kids-name-frame';
 
 export const siteConfig = {
@@ -133,6 +139,27 @@ export const siteConfig = {
     imageHeight: 576,
     imageAlt:
       'LnT Custom Picture Framing — Frame Your Game Day. Custom jersey framing, team-color mats, stitched scores and metal nameplates. Shows framed shadowboxes featuring a signed Eldridge number 8 Giants jersey with bat and baseball, a signed Tom Brady number 12 jersey, and a Kelce and Mahomes Chiefs photo and card display.',
+    specialtyStrip: [
+      {
+        label: 'Jerseys & Shadow Boxes',
+        href: '#gallery',
+        galleryCategory: 'Jerseys & Memorabilia',
+      },
+      {
+        label: 'Fine Art & Watercolors',
+        href: '#gallery',
+        galleryCategory: 'Artwork & Prints',
+      },
+      {
+        label: 'Family Keepsakes',
+        href: '#gallery',
+        galleryCategory: 'Photos & Family Keepsakes',
+      },
+      {
+        label: 'Kids Name Frames',
+        href: '#kids-name-frames',
+      },
+    ] satisfies HeroSpecialtyItem[],
   },
 
   /**

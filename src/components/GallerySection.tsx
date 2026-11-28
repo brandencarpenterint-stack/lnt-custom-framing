@@ -7,9 +7,22 @@ import {
   CloseIcon,
 } from './Icons';
 
-export function GallerySection() {
+interface GallerySectionProps {
+  activeCategory?: string;
+  onSelectCategory?: (category: string) => void;
+}
+
+export function GallerySection({
+  activeCategory: controlledCategory,
+  onSelectCategory,
+}: GallerySectionProps = {}) {
   const { gallery, business } = siteConfig;
-  const [activeCategory, setActiveCategory] = useState<string>(gallery.allFilterLabel);
+  const [localCategory, setLocalCategory] = useState<string>(gallery.allFilterLabel);
+  const activeCategory = controlledCategory ?? localCategory;
+  const setActiveCategory = (category: string) => {
+    setLocalCategory(category);
+    onSelectCategory?.(category);
+  };
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 

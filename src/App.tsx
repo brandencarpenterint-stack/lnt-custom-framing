@@ -6,11 +6,18 @@ import { GallerySection } from './components/GallerySection';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { HowItWorksSection } from './components/HowItWorksSection';
-import { getVisibleSections, type InquiryService } from './config/siteConfig';
+import {
+  getVisibleSections,
+  siteConfig,
+  type InquiryService,
+} from './config/siteConfig';
 
 export function App() {
   const visibleSections = getVisibleSections();
   const [selectedService, setSelectedService] = useState<InquiryService>('general');
+  const [activeGalleryCategory, setActiveGalleryCategory] = useState<string>(
+    siteConfig.gallery.allFilterLabel
+  );
 
   return (
     <>
@@ -21,8 +28,11 @@ export function App() {
       <Header navLinks={visibleSections} />
 
       <main id="main-content">
-        <Hero />
-        <GallerySection />
+        <Hero onSelectGalleryCategory={setActiveGalleryCategory} />
+        <GallerySection
+          activeCategory={activeGalleryCategory}
+          onSelectCategory={setActiveGalleryCategory}
+        />
         <FramingSection
           onRequestKidsNameFrame={() => setSelectedService('kids-name-frame')}
         />
