@@ -407,7 +407,19 @@ export const siteConfig = {
         height: 512,
       },
 
-      /* Row 3 (3-up — Matched Landscape Keepsakes & Fine Art, 1.33–1.45 ratio) */
+      /* Row 3 (3-up — Ornate Gold Art, Keepsakes & Landscapes, 1.33–1.45 ratio) */
+      {
+        id: 'paris-cafe-ornate-gold-frame',
+        src: '/images/gallery/paris-cafe-ornate-gold-frame.jpg',
+        webpSrc: '/images/gallery/paris-cafe-ornate-gold-frame.webp',
+        alt: 'Ornate carved gold baroque frame displaying a glowing twilight painting of Café de Flore in Paris with flower-lined awnings and the Eiffel Tower in the distance.',
+        caption: 'Paris Café de Flore painting in ornate gold',
+        frameStyle: 'Ornate carved gold baroque frame · classic presentation',
+        orientation: 'landscape',
+        category: 'Artwork & Prints',
+        width: 1024,
+        height: 768,
+      },
       {
         id: 'rambo-keepsake-shadowbox',
         src: '/images/gallery/rambo-keepsake-shadowbox.jpg',
@@ -432,6 +444,36 @@ export const siteConfig = {
         width: 1024,
         height: 768,
       },
+
+      /* Row 4 (2-up Wide — Matched Panoramics, 1.78–1.95 ratio) */
+      {
+        id: 'full-metal-jacket-shadowbox',
+        src: '/images/gallery/full-metal-jacket-shadowbox.jpg',
+        webpSrc: '/images/gallery/full-metal-jacket-shadowbox.webp',
+        alt: 'Wide matte black shadow box featuring the Full Metal Jacket poster, four movie stills, a signed card, crimson rank chevrons, miniature brass rounds, and an engraved nameplate outlined with notched gold and cream inner trim.',
+        caption: 'Signed “Full Metal Jacket” collector shadow box',
+        frameStyle: 'Black shadow box · notched gold trim · patches, stills & nameplate',
+        orientation: 'landscape',
+        category: 'Jerseys & Memorabilia',
+        wide: true,
+        width: 1024,
+        height: 576,
+      },
+      {
+        id: 'coastal-cypress-watercolor',
+        src: '/images/gallery/coastal-cypress-watercolor.jpg',
+        webpSrc: '/images/gallery/coastal-cypress-watercolor.webp',
+        alt: 'Panoramic black frame with crisp white matting and a warm tan inner border accent framing a coastal watercolor of Monterey cypress trees overlooking crashing blue ocean waves.',
+        caption: 'California coastal cypress watercolor',
+        frameStyle: 'Panoramic black frame · white mat · warm ochre inner accent',
+        orientation: 'landscape',
+        category: 'Artwork & Prints',
+        wide: true,
+        width: 1024,
+        height: 524,
+      },
+
+      /* Row 5 (3-up — Signed Prints, 1.16–1.40 ratio) */
       {
         id: 'joe-namath-bear-bryant-signed',
         src: '/images/gallery/joe-namath-bear-bryant-signed.jpg',
@@ -444,23 +486,6 @@ export const siteConfig = {
         width: 1024,
         height: 734,
       },
-
-      /* Row 4 (1-up Panoramic Spotlight — Dramatic 1.95:1 Fine Art Centerpiece) */
-      {
-        id: 'coastal-cypress-watercolor',
-        src: '/images/gallery/coastal-cypress-watercolor.jpg',
-        webpSrc: '/images/gallery/coastal-cypress-watercolor.webp',
-        alt: 'Panoramic black frame with crisp white matting and a warm tan inner border accent framing a coastal watercolor of Monterey cypress trees overlooking crashing blue ocean waves.',
-        caption: 'California coastal cypress watercolor',
-        frameStyle: 'Panoramic black frame · white mat · warm ochre inner accent',
-        orientation: 'landscape',
-        category: 'Artwork & Prints',
-        spotlight: true,
-        width: 1024,
-        height: 524,
-      },
-
-      /* Row 5 (3-up — Signed Sports Prints, 1.06–1.26 ratio) */
       {
         id: 'gabby-williams-valkyries-print',
         src: '/images/gallery/gabby-williams-valkyries-print.jpg',
@@ -485,6 +510,21 @@ export const siteConfig = {
         width: 1024,
         height: 885,
       },
+
+      /* Row 6 (4-up — Matched Square Frames, 1.00–1.06 ratio) */
+      {
+        id: 'man-and-dog-gold-frame',
+        src: '/images/gallery/man-and-dog-gold-frame.jpg',
+        webpSrc: '/images/gallery/man-and-dog-gold-frame.webp',
+        alt: 'Warm satin gold stepped picture frame showcasing a sepia-toned painting of a seated man on a foggy cobblestone street beside a loyal brown dog beneath glowing streetlamps.',
+        caption: 'Man & loyal dog painting in satin gold',
+        frameStyle: 'Warm satin gold stepped moulding · full-bleed presentation',
+        orientation: 'portrait',
+        category: 'Artwork & Prints',
+        compact: true,
+        width: 1024,
+        height: 999,
+      },
       {
         id: 'kittle-85-signed-action-print',
         src: '/images/gallery/kittle-85-signed-action-print.jpg',
@@ -494,23 +534,9 @@ export const siteConfig = {
         frameStyle: 'Crimson mat · clipped-corner gold trim · nameplate',
         orientation: 'portrait',
         category: 'Jerseys & Memorabilia',
+        compact: true,
         width: 1024,
         height: 969,
-      },
-
-      /* Row 6 (4-up — Matched Square & Tall Portrait Wall, 0.86–1.00 ratio) */
-      {
-        id: 'coligo-mc-vest-shadowbox',
-        src: '/images/gallery/coligo-mc-vest-shadowbox.jpg',
-        webpSrc: '/images/gallery/coligo-mc-vest-shadowbox.webp',
-        alt: 'Black leather Coligo MC California vest framed in a black shadow box with deep burgundy matting, silver-and-white double trim, red bandana, keepsakes, engraved nameplate, and an inset portrait photo.',
-        caption: 'Leather club vest & keepsake shadow box',
-        frameStyle: 'Black shadow box · deep burgundy mat · engraved plaque & portrait',
-        orientation: 'portrait',
-        category: 'Jerseys & Memorabilia',
-        compact: true,
-        width: 990,
-        height: 1024,
       },
       {
         id: 'cherub-nursery-illustration',
@@ -538,6 +564,34 @@ export const siteConfig = {
         width: 1024,
         height: 1024,
       },
+
+      /* Row 7 (4-up — Matched Tall Portrait & Specialty Frames, 0.75–0.97 ratio) */
+      {
+        id: 'coligo-mc-vest-shadowbox',
+        src: '/images/gallery/coligo-mc-vest-shadowbox.jpg',
+        webpSrc: '/images/gallery/coligo-mc-vest-shadowbox.webp',
+        alt: 'Black leather Coligo MC California vest framed in a black shadow box with deep burgundy matting, silver-and-white double trim, red bandana, keepsakes, engraved nameplate, and an inset portrait photo.',
+        caption: 'Leather club vest & keepsake shadow box',
+        frameStyle: 'Black shadow box · deep burgundy mat · engraved plaque & portrait',
+        orientation: 'portrait',
+        category: 'Jerseys & Memorabilia',
+        compact: true,
+        width: 990,
+        height: 1024,
+      },
+      {
+        id: 'underwater-swimmers-mahogany-frame',
+        src: '/images/gallery/underwater-swimmers-mahogany-frame.jpg',
+        webpSrc: '/images/gallery/underwater-swimmers-mahogany-frame.webp',
+        alt: 'Rich mahogany wood frame with a wide warm ivory mat and metallic gold inner fillet framing an underwater painting of two swimmers in orange swimwear.',
+        caption: 'Underwater swimmers painting in mahogany wood',
+        frameStyle: 'Rich mahogany wood frame · warm ivory mat · gold inner fillet',
+        orientation: 'portrait',
+        category: 'Artwork & Prints',
+        compact: true,
+        width: 972,
+        height: 1024,
+      },
       {
         id: 'keanu-reeves-john-wick-signed',
         src: '/images/gallery/keanu-reeves-john-wick-signed.jpg',
@@ -549,6 +603,19 @@ export const siteConfig = {
         category: 'Jerseys & Memorabilia',
         compact: true,
         width: 878,
+        height: 1024,
+      },
+      {
+        id: 'lainey-wilson-first-concert',
+        src: '/images/gallery/lainey-wilson-first-concert.jpg',
+        webpSrc: '/images/gallery/lainey-wilson-first-concert.webp',
+        alt: 'Tall matte black frame with white matting, a decorative scalloped cutout around a Lainey Wilson Country’s Cool Again Tour poster, and an inset My First Concert ticket window flanked by two cut-out stars.',
+        caption: 'Lainey Wilson “My First Concert” poster & ticket',
+        frameStyle: 'Matte black frame · custom scalloped mat · star cut-outs & ticket window',
+        orientation: 'portrait',
+        category: 'Photos & Family Keepsakes',
+        compact: true,
+        width: 772,
         height: 1024,
       },
     ] satisfies GalleryProject[],
