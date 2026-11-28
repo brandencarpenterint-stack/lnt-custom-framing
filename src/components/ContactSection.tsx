@@ -126,11 +126,8 @@ export function ContactSection({
               {isKidsService ? 'Request a Custom Name Frame' : 'Request a quote today'}
             </h3>
             <p className="contact-card__copy">
-              Click below to send a pre-filled email straight to{' '}
-              <strong style={{ whiteSpace: 'nowrap' }}>{business.email}</strong>, text{' '}
-              {business.textContactName} at{' '}
-              <strong style={{ whiteSpace: 'nowrap' }}>{business.textPhoneDisplay}</strong> for a
-              quote, or message us on Instagram.
+              Choose whichever way works best—send a pre-filled email, text{' '}
+              {business.textContactName} directly, or message us on Instagram.
             </p>
 
             <div className="contact-card__cta">
@@ -145,7 +142,9 @@ export function ContactSection({
 
               <a className="btn btn--on-dark contact-card__btn" href={textQuoteHref}>
                 <MessageIcon />
-                <span>{contact.textCtaLabel}</span>
+                <span>
+                  Text {business.textContactName}: {business.textPhoneDisplay}
+                </span>
               </a>
 
               <a
@@ -174,20 +173,23 @@ export function ContactSection({
               </button>
             </div>
 
-            <p className="contact-card__note" aria-live="polite">
-              {copied ? 'Starter note copied to clipboard.' : contact.ctaNote}
-            </p>
+            {copied && (
+              <p className="contact-card__note" aria-live="polite">
+                Starter note copied to clipboard.
+              </p>
+            )}
 
-            {confirmedDetails.length > 0 && (
-              <dl className="studio-details">
-                {confirmedDetails.map((detail) => (
+            <dl className="studio-details">
+              {confirmedDetails
+                .filter((detail) => detail.label !== 'Text Toni for a Quote')
+                .map((detail) => (
                   <div key={detail.label} className="studio-details__item">
                     <dt className="studio-details__label">{detail.label}</dt>
                     <dd style={{ margin: 0 }}>
                       {detail.href ? (
                         <a
                           className="studio-details__value"
-                          href={detail.label === 'Email' ? quoteMailtoHref : textQuoteHref}
+                          href={detail.label === 'Email' ? quoteMailtoHref : detail.href}
                         >
                           {detail.value}
                         </a>
@@ -197,8 +199,20 @@ export function ContactSection({
                     </dd>
                   </div>
                 ))}
-              </dl>
-            )}
+              <div className="studio-details__item">
+                <dt className="studio-details__label">Instagram</dt>
+                <dd style={{ margin: 0 }}>
+                  <a
+                    className="studio-details__value"
+                    href={business.instagramUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {business.instagramHandle}
+                  </a>
+                </dd>
+              </div>
+            </dl>
           </aside>
         </div>
       </div>

@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import {
   getQuoteMailtoHref,
+  getTextQuoteHref,
   siteConfig,
   type SectionNavLink,
 } from '../config/siteConfig';
-import { CloseIcon, MenuIcon } from './Icons';
+import { CloseIcon, MenuIcon, MessageIcon } from './Icons';
 
 interface HeaderProps {
   navLinks: SectionNavLink[];
@@ -68,12 +69,23 @@ export function Header({ navLinks }: HeaderProps) {
           </nav>
 
           {siteConfig.contact.enabled && (
-            <a
-              className="btn btn--brass btn--compact"
-              href={getQuoteMailtoHref()}
-            >
-              {siteConfig.header.inquiryCtaLabel}
-            </a>
+            <>
+              <a
+                className="btn btn--brass btn--compact header-cta--mobile"
+                href={getTextQuoteHref()}
+                aria-label={`Text ${siteConfig.business.textContactName} at ${siteConfig.business.textPhoneDisplay} for a quote`}
+              >
+                <MessageIcon />
+                <span>Text {siteConfig.business.textContactName}</span>
+              </a>
+
+              <a
+                className="btn btn--brass btn--compact header-cta--desktop"
+                href={getQuoteMailtoHref()}
+              >
+                {siteConfig.header.inquiryCtaLabel}
+              </a>
+            </>
           )}
 
           {navLinks.length > 0 && (

@@ -294,6 +294,15 @@ a {
   gap: 0.65rem;
 }
 
+.header-cta--mobile {
+  display: inline-flex;
+  padding-inline: 0.85rem;
+}
+
+.header-cta--desktop {
+  display: none;
+}
+
 .desktop-nav {
   display: none;
 }
@@ -617,6 +626,74 @@ a {
   line-height: 1.58;
 }
 
+/* Editorial "Frame It For..." gift & occasion strip */
+.occasions-strip {
+  margin-top: clamp(1.5rem, 3vw, 2.25rem);
+  padding: 1rem 1.2rem;
+  background-color: rgba(250, 247, 242, 0.72);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.occasions-strip__label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--color-walnut);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.occasions-strip__label::before {
+  content: '';
+  display: inline-block;
+  width: 1.15rem;
+  height: 1px;
+  background-color: var(--color-brass);
+}
+
+.occasions-strip__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.5rem;
+}
+
+.occasions-strip__tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.34rem 0.72rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--color-charcoal);
+  background-color: var(--color-ivory-card);
+  border: 1px solid rgba(107, 72, 51, 0.2);
+  border-radius: 999px;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.occasions-strip__tag:hover,
+.occasions-strip__tag:focus-visible {
+  background-color: var(--color-charcoal);
+  border-color: var(--color-charcoal);
+  color: var(--color-ivory);
+}
+
 /* Sleek Custom Name Frames for Kids showcase card */
 .kids-card {
   margin-top: clamp(2.25rem, 4.5vw, 3.25rem);
@@ -691,6 +768,9 @@ a {
 
 .kids-card__primary-btn {
   width: 100%;
+  white-space: nowrap;
+  padding-inline: 1rem;
+  font-size: clamp(0.84rem, 3.6vw, 0.94rem);
 }
 
 .kids-card__utility-row {
@@ -1004,6 +1084,18 @@ a {
   font-size: var(--text-xs);
   color: var(--color-ink-muted);
   line-height: 1.5;
+}
+
+.gallery__expand-wrap {
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+  display: flex;
+  justify-content: center;
+}
+
+.gallery__expand-btn {
+  min-width: min(100%, 19rem);
+  border-color: rgba(107, 72, 51, 0.34);
+  background-color: var(--color-ivory-card);
 }
 
 .gallery__footer {
@@ -1469,6 +1561,14 @@ a.studio-details__value:hover {
     display: block;
   }
 
+  .header-cta--mobile {
+    display: none;
+  }
+
+  .header-cta--desktop {
+    display: inline-flex;
+  }
+
   .menu-toggle,
   .mobile-nav {
     display: none;
@@ -1487,6 +1587,18 @@ a.studio-details__value:hover {
   .process-dark__steps {
     grid-template-columns: repeat(3, 1fr);
     gap: clamp(1.25rem, 2.2vw, 1.75rem);
+  }
+
+  .occasions-strip {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.95rem 1.4rem;
+    gap: 1.25rem;
+  }
+
+  .occasions-strip__list {
+    justify-content: flex-end;
   }
 
   .kids-card__content {
@@ -1548,6 +1660,10 @@ a.studio-details__value:hover {
     grid-column: span 6;
   }
 
+  .gallery-piece--spotlight {
+    grid-column: span 12;
+  }
+
   .lightbox__details {
     flex-direction: row;
     align-items: center;
@@ -1566,7 +1682,7 @@ a.studio-details__value:hover {
 }
 
 @media (min-width: 960px) {
-  /* Crisp 3-column gallery wall on desktop, with wide panoramic frames paired 2-up cleanly */
+  /* Crisp 3-column gallery wall on desktop, with matched 2-up panoramics, solo spotlight, and 4-up square/portrait rows */
   .gallery-piece--portrait,
   .gallery-piece--landscape {
     grid-column: span 4;
@@ -1574,6 +1690,14 @@ a.studio-details__value:hover {
 
   .gallery-piece--wide {
     grid-column: span 6;
+  }
+
+  .gallery-piece--spotlight {
+    grid-column: 2 / span 10;
+  }
+
+  .gallery-piece--compact {
+    grid-column: span 3;
   }
 
   .contact__layout {

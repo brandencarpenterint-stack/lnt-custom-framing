@@ -1,12 +1,16 @@
 import { useEffect, useState } from 'react';
-import { siteConfig } from '../config/siteConfig';
+import { siteConfig, type InquiryService } from '../config/siteConfig';
 import { ArrowRightIcon, CheckIcon, CopyIcon, InstagramIcon } from './Icons';
 
 interface FramingSectionProps {
   onRequestKidsNameFrame: () => void;
+  onSelectService?: (service: InquiryService) => void;
 }
 
-export function FramingSection({ onRequestKidsNameFrame }: FramingSectionProps) {
+export function FramingSection({
+  onRequestKidsNameFrame,
+  onSelectService,
+}: FramingSectionProps) {
   const { framing, business } = siteConfig;
   const [templateCopied, setTemplateCopied] = useState(false);
   const [templateOpen, setTemplateOpen] = useState(false);
@@ -60,6 +64,30 @@ export function FramingSection({ onRequestKidsNameFrame }: FramingSectionProps) 
               <p className="framing-pill-card__description">{category.description}</p>
             </article>
           ))}
+        </div>
+
+        {/* Editorial "Frame It For..." gift & occasion strip */}
+        <div className="occasions-strip" aria-label="Popular occasions to frame for">
+          <span className="occasions-strip__label">{framing.occasions.label}</span>
+          <ul className="occasions-strip__list">
+            {framing.occasions.items.map((item) => (
+              <li key={item.label}>
+                <a
+                  className="occasions-strip__tag"
+                  href="#contact"
+                  onClick={() => {
+                    if (item.service === 'kids-name-frame') {
+                      onRequestKidsNameFrame();
+                    } else {
+                      onSelectService?.(item.service);
+                    }
+                  }}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {/* Sleek Custom Name Frames for Kids spotlight card */}

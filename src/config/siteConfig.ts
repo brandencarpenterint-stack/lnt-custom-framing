@@ -64,6 +64,10 @@ export interface GalleryProject {
   category?: string;
   /** Highlight as a wide panoramic pair in the desktop gallery wall */
   wide?: boolean;
+  /** Showcase as a solo panoramic centerpiece across the desktop gallery wall */
+  spotlight?: boolean;
+  /** Group cleanly in a 4-up square/portrait gallery row on desktop */
+  compact?: boolean;
   /** Natural image dimensions (prevents layout shift) */
   width?: number;
   height?: number;
@@ -202,6 +206,18 @@ export const siteConfig = {
       },
     ] satisfies FramingCategory[],
 
+    occasions: {
+      label: 'Frame It For',
+      items: [
+        { label: 'Senior Night', service: 'general' as InquiryService },
+        { label: 'Graduation', service: 'general' as InquiryService },
+        { label: 'Retirement', service: 'general' as InquiryService },
+        { label: 'Baby Showers', service: 'kids-name-frame' as InquiryService },
+        { label: 'Car Shows', service: 'general' as InquiryService },
+        { label: 'Man Cave & Home Office', service: 'general' as InquiryService },
+      ],
+    },
+
     kidsNameFrames: {
       id: 'kids-name-frames',
       eyebrow: 'Custom Name Frames for Kids',
@@ -319,11 +335,13 @@ export const siteConfig = {
     intro:
       'Real custom framing projects completed by LnT Custom Picture Framing—tap any piece for a closer look.',
     allFilterLabel: 'All Work',
+    initialVisibleCount: 8,
     emptyNote:
       'Owner-approved studio photos are being added here soon. In the meantime, browse finished frames and recent pieces on Instagram.',
     emptyCtaLabel: 'See more on Instagram',
     footerPrompt: 'Want to see more recent pieces and studio updates?',
     projects: [
+      /* Row 1 (3-up — Iconic Sports Shadow Boxes, 1.19–1.38 ratio) */
       {
         id: 'purdy-13-signed-jersey',
         src: '/images/gallery/purdy-13-signed-jersey.jpg',
@@ -360,6 +378,8 @@ export const siteConfig = {
         width: 1024,
         height: 744,
       },
+
+      /* Row 2 (2-up Wide — Matched Panoramics, 1.83–2.00 ratio) */
       {
         id: 'impala-59-danville-ribbon',
         src: '/images/gallery/impala-59-danville-ribbon.jpg',
@@ -386,6 +406,8 @@ export const siteConfig = {
         width: 1024,
         height: 512,
       },
+
+      /* Row 3 (3-up — Matched Landscape Keepsakes & Fine Art, 1.33–1.45 ratio) */
       {
         id: 'rambo-keepsake-shadowbox',
         src: '/images/gallery/rambo-keepsake-shadowbox.jpg',
@@ -399,29 +421,31 @@ export const siteConfig = {
         height: 706,
       },
       {
-        id: 'coligo-mc-vest-shadowbox',
-        src: '/images/gallery/coligo-mc-vest-shadowbox.jpg',
-        webpSrc: '/images/gallery/coligo-mc-vest-shadowbox.webp',
-        alt: 'Black leather Coligo MC California vest framed in a black shadow box with deep burgundy matting, silver-and-white double trim, red bandana, keepsakes, engraved nameplate, and an inset portrait photo.',
-        caption: 'Leather club vest & keepsake shadow box',
-        frameStyle: 'Black shadow box · deep burgundy mat · engraved plaque & portrait',
-        orientation: 'portrait',
-        category: 'Jerseys & Memorabilia',
-        width: 990,
-        height: 1024,
-      },
-      {
-        id: 'cherub-nursery-illustration',
-        src: '/images/gallery/cherub-nursery-illustration.jpg',
-        webpSrc: '/images/gallery/cherub-nursery-illustration.webp',
-        alt: 'Square matte black frame displaying a blue-and-white illustration of a sleeping cherub resting on a cloud with stars and a scalloped blue decorative border.',
-        caption: 'Blue cherub & cloud nursery print',
-        frameStyle: 'Square matte black frame · clean full-bleed presentation',
-        orientation: 'portrait',
+        id: 'california-poppies-mission-print',
+        src: '/images/gallery/california-poppies-mission-print.jpg',
+        webpSrc: '/images/gallery/california-poppies-mission-print.webp',
+        alt: 'Matte black frame with crisp white matting and a warm tan inner border framing a colorful California landscape painting of bright orange poppies and purple lupines in front of a historic mission.',
+        caption: 'California poppies & mission landscape print',
+        frameStyle: 'Matte black frame · white mat · warm tan inner border',
+        orientation: 'landscape',
         category: 'Artwork & Prints',
         width: 1024,
-        height: 1024,
+        height: 768,
       },
+      {
+        id: 'joe-namath-bear-bryant-signed',
+        src: '/images/gallery/joe-namath-bear-bryant-signed.jpg',
+        webpSrc: '/images/gallery/joe-namath-bear-bryant-signed.webp',
+        alt: 'Gold-ink autographed selective-color photograph of Joe Namath in his crimson number 12 Alabama uniform speaking with Coach Bear Bryant, framed in matte black with crisp white matting and a crimson inner accent border.',
+        caption: 'Signed Joe Namath & Coach Bear Bryant print',
+        frameStyle: 'Matte black frame · white mat · crimson inner accent',
+        orientation: 'landscape',
+        category: 'Artwork & Prints',
+        width: 1024,
+        height: 734,
+      },
+
+      /* Row 4 (1-up Panoramic Spotlight — Dramatic 1.95:1 Fine Art Centerpiece) */
       {
         id: 'coastal-cypress-watercolor',
         src: '/images/gallery/coastal-cypress-watercolor.jpg',
@@ -431,23 +455,12 @@ export const siteConfig = {
         frameStyle: 'Panoramic black frame · white mat · warm ochre inner accent',
         orientation: 'landscape',
         category: 'Artwork & Prints',
-        wide: true,
+        spotlight: true,
         width: 1024,
         height: 524,
       },
-      {
-        id: 'california-poppies-mission-print',
-        src: '/images/gallery/california-poppies-mission-print.jpg',
-        webpSrc: '/images/gallery/california-poppies-mission-print.webp',
-        alt: 'Matte black frame with crisp white matting and a warm tan inner border framing a colorful California landscape painting of bright orange poppies and purple lupines in front of a historic mission.',
-        caption: 'California poppies & mission landscape print',
-        frameStyle: 'Matte black frame · white mat · warm tan inner border',
-        orientation: 'landscape',
-        category: 'Artwork & Prints',
-        wide: true,
-        width: 1024,
-        height: 768,
-      },
+
+      /* Row 5 (3-up — Signed Sports Prints, 1.06–1.26 ratio) */
       {
         id: 'gabby-williams-valkyries-print',
         src: '/images/gallery/gabby-williams-valkyries-print.jpg',
@@ -473,30 +486,6 @@ export const siteConfig = {
         height: 885,
       },
       {
-        id: 'joe-namath-bear-bryant-signed',
-        src: '/images/gallery/joe-namath-bear-bryant-signed.jpg',
-        webpSrc: '/images/gallery/joe-namath-bear-bryant-signed.webp',
-        alt: 'Gold-ink autographed selective-color photograph of Joe Namath in his crimson number 12 Alabama uniform speaking with Coach Bear Bryant, framed in matte black with crisp white matting and a crimson inner accent border.',
-        caption: 'Signed Joe Namath & Coach Bear Bryant print',
-        frameStyle: 'Matte black frame · white mat · crimson inner accent',
-        orientation: 'landscape',
-        category: 'Artwork & Prints',
-        width: 1024,
-        height: 734,
-      },
-      {
-        id: 'keanu-reeves-john-wick-signed',
-        src: '/images/gallery/keanu-reeves-john-wick-signed.jpg',
-        webpSrc: '/images/gallery/keanu-reeves-john-wick-signed.webp',
-        alt: 'Framed John Wick movie still with an authenticated Keanu Reeves autograph card and crimson nameplate mounted in custom red-splattered black suede matting with red and cream double borders inside a matte black frame.',
-        caption: 'Signed Keanu Reeves “John Wick” display',
-        frameStyle: 'Custom accent suede mat · crimson & cream trim',
-        orientation: 'portrait',
-        category: 'Jerseys & Memorabilia',
-        width: 878,
-        height: 1024,
-      },
-      {
         id: 'kittle-85-signed-action-print',
         src: '/images/gallery/kittle-85-signed-action-print.jpg',
         webpSrc: '/images/gallery/kittle-85-signed-action-print.webp',
@@ -508,6 +497,34 @@ export const siteConfig = {
         width: 1024,
         height: 969,
       },
+
+      /* Row 6 (4-up — Matched Square & Tall Portrait Wall, 0.86–1.00 ratio) */
+      {
+        id: 'coligo-mc-vest-shadowbox',
+        src: '/images/gallery/coligo-mc-vest-shadowbox.jpg',
+        webpSrc: '/images/gallery/coligo-mc-vest-shadowbox.webp',
+        alt: 'Black leather Coligo MC California vest framed in a black shadow box with deep burgundy matting, silver-and-white double trim, red bandana, keepsakes, engraved nameplate, and an inset portrait photo.',
+        caption: 'Leather club vest & keepsake shadow box',
+        frameStyle: 'Black shadow box · deep burgundy mat · engraved plaque & portrait',
+        orientation: 'portrait',
+        category: 'Jerseys & Memorabilia',
+        compact: true,
+        width: 990,
+        height: 1024,
+      },
+      {
+        id: 'cherub-nursery-illustration',
+        src: '/images/gallery/cherub-nursery-illustration.jpg',
+        webpSrc: '/images/gallery/cherub-nursery-illustration.webp',
+        alt: 'Square matte black frame displaying a blue-and-white illustration of a sleeping cherub resting on a cloud with stars and a scalloped blue decorative border.',
+        caption: 'Blue cherub & cloud nursery print',
+        frameStyle: 'Square matte black frame · clean full-bleed presentation',
+        orientation: 'portrait',
+        category: 'Artwork & Prints',
+        compact: true,
+        width: 1024,
+        height: 1024,
+      },
       {
         id: 'championship-trophy-signed-print',
         src: '/images/gallery/championship-trophy-signed-print.jpg',
@@ -517,7 +534,21 @@ export const siteConfig = {
         frameStyle: 'Matte black frame · rounded-arch charcoal & violet mat · nameplate',
         orientation: 'portrait',
         category: 'Jerseys & Memorabilia',
+        compact: true,
         width: 1024,
+        height: 1024,
+      },
+      {
+        id: 'keanu-reeves-john-wick-signed',
+        src: '/images/gallery/keanu-reeves-john-wick-signed.jpg',
+        webpSrc: '/images/gallery/keanu-reeves-john-wick-signed.webp',
+        alt: 'Framed John Wick movie still with an authenticated Keanu Reeves autograph card and crimson nameplate mounted in custom red-splattered black suede matting with red and cream double borders inside a matte black frame.',
+        caption: 'Signed Keanu Reeves “John Wick” display',
+        frameStyle: 'Custom accent suede mat · crimson & cream trim',
+        orientation: 'portrait',
+        category: 'Jerseys & Memorabilia',
+        compact: true,
+        width: 878,
         height: 1024,
       },
     ] satisfies GalleryProject[],

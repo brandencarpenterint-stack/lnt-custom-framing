@@ -24,6 +24,7 @@ export function GallerySection({
     onSelectCategory?.(category);
   };
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [showAll, setShowAll] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement | null>(null);
 
   // Safeguard: keep the hero image out of the project gallery.
@@ -43,10 +44,24 @@ export function GallerySection({
     return unique.size > 1 ? [gallery.allFilterLabel, ...Array.from(unique)] : [];
   }, [approvedProjects, gallery.allFilterLabel]);
 
-  const visibleProjects = useMemo(() => {
-    if (activeCategory === gallery.allFilterLabel) return approvedProjects;
+  const isAllView = activeCategory === gallery.allFilterLabel;
+
+  const filteredProjects = useMemo(() => {
+    if (isAllView) return approvedProjects;
     return approvedProjects.filter((project) => project.category === activeCategory);
-  }, [approvedProjects, activeCategory, gallery.allFilterLabel]);
+  }, [approvedProjects, activeCategory, isAllView]);
+
+  const canExpand =
+    isAllView && filteredProjects.length > gallery.initialVisibleCount;
+
+  const visibleProjects = useMemo(() => {
+    if (canExpand && !showAll) {
+      return filteredProjects.slice(0, gallery.initialVisibleCount);
+    }
+    return filteredProjects;
+  }, [filteredProjects, canExpand, showAll, gallery.initialVisibleCount]);
+
+  const remainingCount = filteredProjects.length - visibleProjects.length;
 
   const activeProject =
     lightboxIndex !== null ? visibleProjects[lightboxIndex] ?? null : null;
@@ -82,8 +97,6 @@ export function GallerySection({
   }, [lightboxIndex, visibleProjects.length]);
 
   if (!gallery.enabled) return null;
-
-  const isAllView = activeCategory === gallery.allFilterLabel;
 
   return (
     <section
@@ -153,12 +166,16 @@ export function GallerySection({
             >
               {visibleProjects.map((project, index) => {
                 const isWideRow = isAllView && Boolean(project.wide);
+                const isSpotlight = isAllView && Boolean(project.spotlight);
+                const isCompact = isAllView && Boolean(project.compact);
 
                 return (
                   <figure
                     key={project.id}
                     className={`gallery-piece gallery-piece--${project.orientation}${
                       isWideRow ? ' gallery-piece--wide' : ''
+                    }${isSpotlight ? ' gallery-piece--spotlight' : ''}${
+                      isCompact ? ' gallery-piece--compact' : ''
                     }`}
                   >
                     <button
@@ -202,6 +219,21 @@ export function GallerySection({
                 );
               })}
             </div>
+
+            {canExpand && (
+              <div className="gallery__expand-wrap">
+                <button
+                  type="button"
+                  className="btn btn--subtle gallery__expand-btn"
+                  aria-expanded={showAll}
+                  onClick={() => setShowAll((prev) => !prev)}
+                >
+                  {showAll
+                    ? 'Show fewer pieces'
+                    : `View all ${filteredProjects.length} pieces (+${remainingCount} more)`}
+                </button>
+              </div>
+            )}
 
             <div className="gallery__footer">
               <p className="gallery__footer-note">{gallery.footerPrompt}</p>

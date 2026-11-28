@@ -35,6 +35,7 @@ export function App() {
         />
         <FramingSection
           onRequestKidsNameFrame={() => setSelectedService('kids-name-frame')}
+          onSelectService={setSelectedService}
         />
         <HowItWorksSection />
         <ContactSection
